@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horus Hospital Management - Rooms</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">Horus Hospital Management</a>
+        <div class="d-flex align-items-center">
+          <div class="text-end me-2">
+            <div class="fw-semibold text-white">ENG/noran</div>
+            <div class="small text-white-50">Admin</div>
+          </div>
+          <div class="avatar-circle">SC</div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+          <a href="index.html" class="sidebar-link">Dashboard</a>
+          <a href="doctors.html" class="sidebar-link">Doctors</a>
+          <a href="patients.html" class="sidebar-link">Patients</a>
+          <a href="rooms.html" class="sidebar-link active">Rooms</a>
+          <a href="appointments.html" class="sidebar-link">Appointments</a>
+        </div>
+      </aside>
+
+      <main class="main-content container-fluid">
+        <div class="pt-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h1 class="h4 mb-0">Rooms</h1>
+              <p class="text-muted small mb-0">Manage room availability</p>
+            </div>
+            <button id="addRoomBtn" class="btn btn-primary">Add Room</button>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div id="roomsTableWrapper">
+                <div class="text-muted">Loading...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="roomModal" class="modal-backdrop d-none">
+    <div class="modal-content card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="modal-title mb-0" id="roomModalTitle">Add Room</h5>
+          <button class="btn-close" id="closeRoomModal" aria-label="Close"></button>
+        </div>
+        <form id="roomForm">
+          <input type="hidden" id="roomId">
+          <div class="mb-3">
+            <label class="form-label">Room Number</label>
+            <input type="text" id="roomNumber" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <input type="text" id="roomType" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select id="roomStatus" class="form-select" required>
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" id="cancelRoomBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveRoomBtn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>
+
